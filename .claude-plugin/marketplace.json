@@ -1,0 +1,12 @@
+{
+  "name": "din-reel",
+  "owner": { "name": "Dikosh" },
+  "plugins": [
+    {
+      "name": "din-reel",
+      "source": "./",
+      "description": "Конвейер коротких вертикальных роликов: от темы до публикации в Instagram.",
+      "version": "1.0.0"
+    }
+  ]
+}
