@@ -1,0 +1,4 @@
+Шрифт Montserrat (montserrat-500/700/800.woff2) распространяется по лицензии SIL Open Font License 1.1.
+Авторы: The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat).
+Текст лицензии: https://openfontlicense.org
+Шрифт можно использовать и распространять вместе с проектом; продавать отдельно и переименовывать без указания нельзя.

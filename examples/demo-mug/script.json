@@ -1,0 +1,135 @@
+{
+  "id": "demo-mug",
+  "title": "Куда уходит тепло из кружки",
+  "lang": "ru",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "hook_type": "парадокс",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "ВСТАВЬ_СВОЙ_VOICE_ID_ELEVENLABS",
+    "model_id": "eleven_v4",
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "speed": 1.05
+  },
+  "brand": {
+    "name": "Demo Mug",
+    "contact": "demo-mug.example",
+    "cta_word": "КРЫШКА",
+    "cta_line": "Напиши в директ",
+    "palette": { "bg": "#14213D", "bg2": "#1F3560", "accent": "#FCA311", "ink": "#0B1426", "light": "#F4F1EA", "good": "#2A9D8F", "bad": "#E76F51", "mute": "#8FA3C4" },
+    "banned": ["лучшая на рынке", "гарантируем", "революция"]
+  },
+  "scenes": [
+    {
+      "id": "s01", "stage": "hook", "narrative_role": "hook",
+      "voice": { "text": "Твой кофе теряет тепло через дырку, которую не замечаешь.", "tts_text": "Твой ко́фе теряет тепло через дырку, которую не замечаешь.", "pause_after": 0.2 },
+      "on_screen": [{ "text": "ГДЕ ДЫРКА?", "anchor_word": "дырку", "hold_min": 1.2 }],
+      "chips": [],
+      "visual": { "kind": "flat", "motif": "icon", "data": { "name": "cup" }, "subject": "кружка с паром", "change": "из кружки идёт пар, он поднимается вверх и растворяется", "camera": "dolly_in" },
+      "beats": [{ "anchor_word": "теряет", "what": "пар усиливается" }, { "anchor_word": "дырку", "what": "надпись бьёт" }],
+      "transition_out": { "move": "whip", "dur": 0.3 },
+      "sfx": [{ "type": "whoosh", "anchor_word": "дырку", "offset": 0.033, "gain_db": -6 }],
+      "facts": [],
+      "open_loop": "opens"
+    },
+    {
+      "id": "s02", "stage": "retain", "narrative_role": "stake",
+      "voice": { "text": "Стенки — лишь часть. Тепло уходит сверху, с паром.", "tts_text": "Сте́нки — лишь часть. Тепло уходит сверху, с паром.", "pause_after": 0.2 },
+      "on_screen": [{ "text": "ТЕПЛО УХОДИТ С ПАРОМ", "anchor_word": "сверху", "hold_min": 1.2 }],
+      "chips": [],
+      "visual": { "kind": "flat", "motif": "icon", "data": { "name": "cup", "pair": ["drop"] }, "subject": "кружка и капля", "change": "рядом с кружкой вырастает капля — то, что уносит пар", "camera": "dolly_out" },
+      "beats": [{ "anchor_word": "Стенки", "what": "кружка в центре" }, { "anchor_word": "сверху", "what": "стрелка вверх" }, { "anchor_word": "паром", "what": "капля появляется" }],
+      "transition_out": { "move": "morph", "dur": 0.3 },
+      "sfx": [{ "type": "pop", "anchor_word": "паром", "offset": 0.033, "gain_db": -8 }],
+      "facts": [{ "claim": "Испарение с открытой поверхности горячего напитка — один из главных путей потери тепла", "source_ref": "Incropera et al., Fundamentals of Heat and Mass Transfer (раздел о тепло- и массообмене при испарении)" }],
+      "open_loop": null
+    },
+    {
+      "id": "s03", "stage": "block1", "narrative_role": "mechanism",
+      "voice": { "text": "Один грамм пара уносит столько тепла,", "tts_text": "Оди́н грамм пара уносит столько тепла,", "pause_after": 0.1 },
+      "on_screen": [{ "text": "1 ГРАММ ПАРА", "anchor_word": "грамм", "hold_min": 1.0 }],
+      "chips": ["теплота парообразования воды ≈ 2,26 кДж/г"],
+      "visual": { "kind": "flat", "motif": "icon", "data": { "name": "drop", "glow": "accent" }, "subject": "капля воды", "change": "капля вырастает, вокруг расходится тёплое свечение", "camera": "dolly_in" },
+      "beats": [{ "anchor_word": "грамм", "what": "капля вырастает" }, { "anchor_word": "тепла", "what": "свечение расходится" }],
+      "transition_out": { "move": "cut", "dur": 0.1 },
+      "sfx": [{ "type": "tick", "anchor_word": "грамм", "offset": 0.033, "gain_db": -8 }],
+      "facts": [{ "claim": "Удельная теплота парообразования воды ≈ 2,26 кДж/г (около 100 °C)", "source_ref": "NIST Chemistry WebBook, Water — термодинамические свойства" }],
+      "open_loop": null
+    },
+    {
+      "id": "s04", "stage": "block1", "narrative_role": "payoff_number",
+      "voice": { "text": "что хватило бы нагреть грамм воды на пятьсот градусов.", "tts_text": "что хватило бы нагреть грамм воды на пятьсо́т градусов.", "pause_after": 0.2 },
+      "on_screen": [{ "text": "500+ °C", "anchor_word": "пятьсот", "hold_min": 1.4 }],
+      "chips": ["2,26 кДж ÷ 4,18 Дж/(г·К) ≈ 540 К"],
+      "visual": { "kind": "chart", "motif": "number", "data": { "value": "500+", "unit": "градусов", "sub": "на столько нагрелся бы грамм воды", "fill": 0.9, "color": "accent" }, "subject": "число 500", "change": "число отсчитывается от нуля, дуга вокруг заполняется", "camera": "dolly_in" },
+      "beats": [{ "anchor_word": "пятьсот", "what": "число бьёт" }, { "anchor_word": "воды", "what": "подпись выезжает" }],
+      "transition_out": { "move": "dolly", "dur": 0.3 },
+      "sfx": [{ "type": "hit", "anchor_word": "пятьсот", "offset": 0.033, "gain_db": -6 }],
+      "facts": [{ "claim": "2,26 кДж/г ÷ 4,18 Дж/(г·К) ≈ 540 К: столько нагрелся бы грамм воды", "source_ref": "NIST Chemistry WebBook (теплота парообразования и теплоёмкость воды); пересчёт 2260 / 4,18 = 540,7" }],
+      "open_loop": null
+    },
+    {
+      "id": "s05", "stage": "rehook", "narrative_role": "turn",
+      "voice": { "text": "Но почему остывает быстро только сначала?", "tts_text": "Но почему остыва́ет быстро только сначала?", "pause_after": 0.2 },
+      "on_screen": [{ "text": "ПОЧЕМУ ТОЛЬКО СНАЧАЛА?", "anchor_word": "почему", "hold_min": 1.2 }],
+      "chips": [],
+      "visual": { "kind": "chart", "motif": "curve", "data": { "points": [[0, 90], [2, 77], [5, 63], [10, 47], [15, 38], [20, 32], [25, 28], [30, 25]], "x_label": "время", "y_label": "температура кофе", "marks": [{ "x": 2, "label": "быстро", "color": "bad" }, { "x": 22, "label": "медленно", "color": "good" }], "draw": 2.0, "color": "accent" }, "subject": "график остывания", "change": "линия температуры рисуется вниз: круто в начале, пологая в конце", "camera": "pan" },
+      "beats": [{ "anchor_word": "почему", "what": "линия начинает рисоваться" }, { "anchor_word": "быстро", "what": "метка «быстро»" }, { "anchor_word": "сначала", "what": "метка «медленно»" }],
+      "transition_out": { "move": "morph", "dur": 0.3 },
+      "sfx": [{ "type": "riser", "anchor_word": "сначала", "offset": 0.033, "gain_db": -10 }],
+      "facts": [{ "claim": "Скорость остывания пропорциональна разности температур тела и среды (закон охлаждения Ньютона); график — иллюстрация формы кривой, не измерение", "source_ref": "Newton's law of cooling — любой курс термодинамики/физики" }],
+      "open_loop": "opens"
+    },
+    {
+      "id": "s06", "stage": "block2", "narrative_role": "explain",
+      "voice": { "text": "Чем сильнее разница с комнатой, тем быстрее уходит тепло.", "tts_text": "Чем сильнее ра́зница с комнатой, тем быстрее уходит тепло.", "pause_after": 0.2 },
+      "on_screen": [{ "text": "РАЗНИЦА = СКОРОСТЬ", "anchor_word": "разница", "hold_min": 1.2 }],
+      "chips": ["закон охлаждения Ньютона"],
+      "visual": { "kind": "chart", "motif": "bars", "data": { "items": [{ "label": "Горячий кофе", "value": 90, "color": "bad" }, { "label": "Тёплый", "value": 45 }, { "label": "Почти комнатный", "value": 12, "color": "good" }], "hide_values": true, "max": 100 }, "subject": "три столбика скорости потери", "change": "три столбика растут: у горячего кофе самый длинный, у комнатного почти нет", "camera": "dolly_in" },
+      "beats": [{ "anchor_word": "сильнее", "what": "первый столбик" }, { "anchor_word": "комнатой", "what": "второй столбик" }, { "anchor_word": "тепло", "what": "третий столбик" }],
+      "transition_out": { "move": "whip", "dur": 0.3 },
+      "sfx": [{ "type": "pop", "anchor_word": "комнатой", "offset": 0.033, "gain_db": -8 }],
+      "facts": [{ "claim": "Чем больше разность температур, тем быстрее уходит тепло (закон охлаждения Ньютона); высоты столбиков условные", "source_ref": "Newton's law of cooling — любой курс термодинамики/физики" }],
+      "open_loop": null
+    },
+    {
+      "id": "s07", "stage": "payoff", "narrative_role": "answer",
+      "voice": { "text": "Закрой дырку сверху — и тепло останется внутри.", "tts_text": "Закро́й дырку сверху — и тепло останется внутри.", "pause_after": 0.2 },
+      "on_screen": [{ "text": "ЗАКРОЙ ДЫРКУ", "anchor_word": "дырку", "hold_min": 1.2 }],
+      "chips": [],
+      "visual": { "kind": "flat", "motif": "compare", "data": { "left": { "title": "Открытая", "lines": ["пар уходит", "остывает быстро"] }, "right": { "title": "С крышкой", "lines": ["пар остаётся", "тепло держится"] }, "left_color": "bad", "right_color": "good" }, "subject": "две карточки: открытая кружка против закрытой", "change": "слева и справа выезжают карточки, между ними появляется VS", "camera": "dolly_in" },
+      "beats": [{ "anchor_word": "Закрой", "what": "левая карточка" }, { "anchor_word": "тепло", "what": "правая карточка" }],
+      "transition_out": { "move": "morph", "dur": 0.3 },
+      "sfx": [{ "type": "hit", "anchor_word": "тепло", "offset": 0.033, "gain_db": -7 }],
+      "facts": [{ "claim": "Крышка снижает потери тепла испарением и конвекцией сверху", "source_ref": "Incropera et al., Fundamentals of Heat and Mass Transfer; тот же принцип — крышка на кастрюле" }],
+      "open_loop": "closes"
+    },
+    {
+      "id": "s08", "stage": "payoff", "narrative_role": "bridge",
+      "voice": { "text": "Кружка Demo Mug закрывается одним щелчком.", "tts_text": "Кружка Ди́мо Маг закрывается одним щелчком.", "pause_after": 0.2 },
+      "on_screen": [{ "text": "ОДИН ЩЕЛЧОК", "anchor_word": "щелчком", "hold_min": 1.2 }],
+      "chips": ["вымышленный бренд для примера"],
+      "visual": { "kind": "flat", "motif": "checklist", "data": { "items": ["Крышка — щелчком", "Не течёт в сумке", "Моется целиком"] }, "subject": "список трёх свойств", "change": "три пункта по очереди отмечаются галочками", "camera": "dolly_in" },
+      "beats": [{ "anchor_word": "Кружка", "what": "первый пункт" }, { "anchor_word": "закрывается", "what": "второй пункт" }, { "anchor_word": "щелчком", "what": "третий пункт" }],
+      "transition_out": { "move": "dolly", "dur": 0.3 },
+      "sfx": [{ "type": "tick", "anchor_word": "щелчком", "offset": 0.033, "gain_db": -8 }],
+      "facts": [],
+      "open_loop": null
+    },
+    {
+      "id": "s09", "stage": "cta", "narrative_role": "cta",
+      "voice": { "text": "Напиши слово крышка в директ — пришлю разбор.", "tts_text": "Напиши слово кры́шка в директ — пришлю разбор.", "pause_after": 0 },
+      "on_screen": [{ "text": "КРЫШКА", "anchor_word": "крышка", "hold_min": 1.5 }],
+      "chips": [],
+      "visual": { "kind": "text", "motif": "rings", "data": {}, "subject": "кольца вокруг слова", "change": "от центра расходятся кольца, слово выезжает плашкой", "camera": "static" },
+      "beats": [{ "anchor_word": "крышка", "what": "слово-плашка" }],
+      "transition_out": { "move": "cut", "dur": 0 },
+      "sfx": [{ "type": "swell", "anchor_word": "слово", "offset": 0, "gain_db": -12 }],
+      "facts": [],
+      "open_loop": null
+    }
+  ]
+}

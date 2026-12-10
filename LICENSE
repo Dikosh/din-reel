@@ -20,6 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Sound effects in skills/din-reel-pipeline/templates/datarocks/assets/sfx2 are
-from Pixabay (Pixabay Content License), see CREDITS.md there. Inter font files
-are under the SIL Open Font License 1.1.
+Montserrat font files in templates/scene/assets/fonts are under the SIL Open Font
+License 1.1 (see OFL-NOTE.txt there). GSAP is not bundled; it is downloaded from npm
+at first use under its own licence.

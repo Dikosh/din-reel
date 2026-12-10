@@ -1,10 +1,10 @@
 {
   "name": "din-reel",
-  "version": "1.0.0",
-  "description": "Конвейер коротких вертикальных роликов (Reels/TikTok/Shorts): сценарий → фактчек и маркетинг параллельно → озвучка ElevenLabs + сборка HyperFrames → проверка → финал и публикация после «да».",
+  "version": "2.0.0",
+  "description": "Конвейер коротких вертикальных роликов (Reels/TikTok/Shorts) от А до Я для ЛЮБОГО продукта: тема из болей аудитории → сценарий с привязкой к словам → фактчек ∥ маркетинг → голос ElevenLabs + анимация HyperFrames → приёмка → финал со звуками → публикация в Instagram по «да» → разбор статистики.",
   "author": { "name": "Dikosh" },
   "homepage": "https://github.com/Dikosh/din-reel",
   "repository": "https://github.com/Dikosh/din-reel",
   "license": "MIT",
-  "keywords": ["reels", "shorts", "tiktok", "video", "hyperframes", "elevenlabs", "instagram"]
+  "keywords": ["reels", "shorts", "tiktok", "video", "hyperframes", "elevenlabs", "instagram", "short-form", "marketing"]
 }
